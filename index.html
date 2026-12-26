@@ -116,8 +116,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:-6px;
 .contact{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
 .contact p{font-size:19px;max-width:48ch;margin-top:14px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 20px}
-form label{font-weight:500}form input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 14px;border:0;border-radius:0;background:#fff;color:#2a1c17;font:400 17px Jost,system-ui,sans-serif}
-form input:focus-visible{outline:3px solid var(--walnut);outline-offset:2px}
+form label{font-weight:500}form .wide{grid-column:1/-1}form textarea{padding-block:12px!important;resize:vertical}form input,form textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 14px;border:0;border-radius:0;background:#fff;color:#2a1c17;font:400 17px Jost,system-ui,sans-serif}
+form input:focus-visible,form textarea:focus-visible{outline:3px solid var(--walnut);outline-offset:2px}
 form .btn{border:0;font:600 17px Jost,system-ui,sans-serif;justify-content:center;background:var(--walnut);color:#fff;cursor:pointer}form .btn:disabled{opacity:.6;cursor:default}
 form p{grid-column:1/-1;margin:0!important;font-weight:500}form p:empty{display:none}.trap{position:absolute;left:-9999px}.contact a{color:#fff}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
@@ -138,6 +138,7 @@ dialog nav button{min-height:44px;padding:0 20px;border:1px solid #fff;backgroun
       <label>Last name<input id="lastName" name="lastName" autocomplete="family-name" maxlength="100" required></label>
       <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
       <label>Phone<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+      <label class="wide">Message (optional)<textarea id="message" name="message" rows="4" maxlength="2000"></textarea></label>
       <label class="trap" aria-hidden="true">Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn" id="send">Send my details</button>
       <p id="note" role="status"></p>
